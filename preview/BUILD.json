@@ -1,0 +1,6 @@
+{
+  "status": "PASS",
+  "scope": "TS syntax transpilation + unchanged React 18.2.0 read-only fixture; NOT declared production TypeScript typechecking or React19/native acceptance",
+  "typescript": "5.8.3",
+  "modules": 13
+}

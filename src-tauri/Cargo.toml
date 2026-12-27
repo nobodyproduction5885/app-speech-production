@@ -1,0 +1,18 @@
+[package]
+name = "speech-production-desktop"
+version = "0.1.0-alpha.1"
+edition = "2021"
+rust-version = "1.90"
+publish = false
+license = "LicenseRef-Proprietary"
+build = "build.rs"
+
+[build-dependencies]
+tauri-build = { version = "=2.7.0", features = [] }
+
+[dependencies]
+tauri = { version = "=2.12.0", features = [] }
+speech-core = { path = "../crates/speech-core" }
+serde = { version = "=1.0.228", features = ["derive"] }
+serde_json = { version = "=1.0.145", features = ["float_roundtrip"] }
+rfd = { version = "=0.15.4", default-features = false, features = ["xdg-portal", "async-std"] }

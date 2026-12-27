@@ -1,0 +1,39 @@
+{
+  "name": "@nobodyworld/app-speech-production",
+  "version": "0.1.0-alpha.1",
+  "private": true,
+  "license": "SEE LICENSE IN LICENSE",
+  "type": "module",
+  "packageManager": "pnpm@11.22.0",
+  "engines": {
+    "node": ">=24.18.0 <25.0.0",
+    "pnpm": "11.22.0"
+  },
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 1420 --strictPort",
+    "dev:desktop": "tauri dev",
+    "build:web": "tsc --noEmit && vite build",
+    "build:desktop": "tauri build --bundles nsis -- --locked",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test tests/view-model.test.mjs tests/bridge.test.mjs",
+    "preview:build": "node scripts/build-preview.mjs",
+    "preview": "node scripts/serve-preview.mjs",
+    "check:source": "python scripts/check-source.py",
+    "check:contracts": "python scripts/generate-contracts.py --check",
+    "test:core": "cargo test --workspace --locked",
+    "check:desktop": "cargo check --manifest-path src-tauri/Cargo.toml --locked"
+  },
+  "dependencies": {
+    "react": "19.2.8",
+    "react-dom": "19.2.8"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "2.12.0",
+    "@types/react": "19.2.18",
+    "@types/react-dom": "19.2.4",
+    "@types/node": "24.13.3",
+    "typescript": "6.0.3",
+    "vite": "8.2.2",
+    "@vitejs/plugin-react": "6.1.0"
+  }
+}

@@ -1,0 +1,16 @@
+[package]
+name = "speech-cli"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish = false
+[[bin]]
+name = "nw-speech"
+path = "src/main.rs"
+[dependencies]
+speech-core = { path = "../speech-core" }
+serde.workspace = true
+serde_json.workspace = true
+clap.workspace = true
+ctrlc.workspace = true

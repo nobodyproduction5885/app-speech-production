@@ -1,0 +1,1227 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:nobodyworld:speech:BatchInput:0.1",
+  "title": "BatchInput",
+  "$ref": "#/$defs/BatchInput",
+  "$defs": {
+    "ProjectMeta": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "replica_id",
+        "storage_version",
+        "title",
+        "language",
+        "revision",
+        "created_at",
+        "updated_at"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "replica_id": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "storage_version": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4294967295
+        },
+        "title": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "language": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4294967295
+        },
+        "created_at": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "updated_at": {
+          "type": "string",
+          "maxLength": 65536
+        }
+      }
+    },
+    "Speaker": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "name": {
+          "type": "string",
+          "maxLength": 65536
+        }
+      }
+    },
+    "Voice": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "key",
+        "label",
+        "language",
+        "backend"
+      ],
+      "properties": {
+        "key": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "label": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "language": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "backend": {
+          "type": "string",
+          "maxLength": 65536
+        }
+      }
+    },
+    "VoiceProfile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "revision",
+        "name",
+        "voice_key",
+        "voice_label",
+        "backend",
+        "language",
+        "rate",
+        "volume"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4294967295
+        },
+        "name": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "voice_key": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "voice_label": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "backend": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "language": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "rate": {
+          "type": "integer",
+          "minimum": -2147483648,
+          "maximum": 2147483647
+        },
+        "volume": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 65535
+        }
+      }
+    },
+    "SourceRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "system",
+        "document_id",
+        "revision",
+        "sha256",
+        "line_id"
+      ],
+      "properties": {
+        "system": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "document_id": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "revision": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "sha256": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "line_id": {
+          "type": "string",
+          "maxLength": 65536
+        }
+      }
+    },
+    "Line": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "scene",
+        "position",
+        "speaker_id",
+        "current_revision_id"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "scene": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "position": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4294967295
+        },
+        "speaker_id": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "current_revision_id": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "selected_take_id": {
+          "type": "string",
+          "maxLength": 65536
+        }
+      }
+    },
+    "LineRevision": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "line_id",
+        "text",
+        "prepared_text",
+        "language",
+        "created_at"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "line_id": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "text": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "prepared_text": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "language": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "profile_id": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "profile_revision": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4294967295
+        },
+        "source": {
+          "$ref": "#/$defs/SourceRef"
+        },
+        "created_at": {
+          "type": "string",
+          "maxLength": 65536
+        }
+      }
+    },
+    "AudioInfo": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relative_path",
+        "sha256",
+        "bytes",
+        "frames",
+        "sample_rate",
+        "channels",
+        "bits_per_sample",
+        "sample_format",
+        "duration_seconds",
+        "peak",
+        "rms",
+        "silent"
+      ],
+      "properties": {
+        "relative_path": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "sha256": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "bytes": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "frames": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "sample_rate": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4294967295
+        },
+        "channels": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 65535
+        },
+        "bits_per_sample": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 65535
+        },
+        "sample_format": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "duration_seconds": {
+          "type": "number"
+        },
+        "peak": {
+          "type": "number"
+        },
+        "rms": {
+          "type": "number"
+        },
+        "silent": {
+          "type": "boolean"
+        }
+      }
+    },
+    "Take": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "line_id",
+        "line_revision_id",
+        "input_fingerprint",
+        "origin",
+        "source_note",
+        "audio",
+        "created_at"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "line_id": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "line_revision_id": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "input_fingerprint": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "profile": {
+          "$ref": "#/$defs/VoiceProfile"
+        },
+        "origin": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "source_note": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "audio": {
+          "$ref": "#/$defs/AudioInfo"
+        },
+        "created_at": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "job_id": {
+          "type": "string",
+          "maxLength": 65536
+        }
+      }
+    },
+    "Review": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "take_id",
+        "scope",
+        "decision",
+        "actor",
+        "basis",
+        "notes",
+        "audio_sha256",
+        "created_at"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "take_id": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "scope": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "decision": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "actor": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "basis": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "audio_sha256": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "created_at": {
+          "type": "string",
+          "maxLength": 65536
+        }
+      }
+    },
+    "Job": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "request_id",
+        "payload_sha256",
+        "line_id",
+        "line_revision_id",
+        "input_fingerprint",
+        "profile",
+        "effective_text",
+        "status",
+        "created_at",
+        "updated_at",
+        "timeout_seconds"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "request_id": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "payload_sha256": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "line_id": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "line_revision_id": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "input_fingerprint": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "profile": {
+          "$ref": "#/$defs/VoiceProfile"
+        },
+        "effective_text": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "status": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "created_at": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "updated_at": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "timeout_seconds": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4294967295
+        },
+        "take_id": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "error_code": {
+          "type": "string",
+          "maxLength": 65536
+        }
+      }
+    },
+    "ExportRecord": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "created_at",
+        "mode",
+        "profile",
+        "file_count",
+        "manifest_sha256"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "created_at": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "mode": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "profile": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "file_count": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4294967295
+        },
+        "manifest_sha256": {
+          "type": "string",
+          "maxLength": 65536
+        }
+      }
+    },
+    "ProjectState": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "project",
+        "speakers",
+        "profiles",
+        "lines",
+        "line_revisions",
+        "takes",
+        "reviews",
+        "jobs",
+        "exports"
+      ],
+      "properties": {
+        "project": {
+          "$ref": "#/$defs/ProjectMeta"
+        },
+        "speakers": {
+          "type": "array",
+          "maxItems": 20000,
+          "items": {
+            "$ref": "#/$defs/Speaker"
+          }
+        },
+        "profiles": {
+          "type": "array",
+          "maxItems": 20000,
+          "items": {
+            "$ref": "#/$defs/VoiceProfile"
+          }
+        },
+        "lines": {
+          "type": "array",
+          "maxItems": 20000,
+          "items": {
+            "$ref": "#/$defs/Line"
+          }
+        },
+        "line_revisions": {
+          "type": "array",
+          "maxItems": 20000,
+          "items": {
+            "$ref": "#/$defs/LineRevision"
+          }
+        },
+        "takes": {
+          "type": "array",
+          "maxItems": 20000,
+          "items": {
+            "$ref": "#/$defs/Take"
+          }
+        },
+        "reviews": {
+          "type": "array",
+          "maxItems": 20000,
+          "items": {
+            "$ref": "#/$defs/Review"
+          }
+        },
+        "jobs": {
+          "type": "array",
+          "maxItems": 20000,
+          "items": {
+            "$ref": "#/$defs/Job"
+          }
+        },
+        "exports": {
+          "type": "array",
+          "maxItems": 20000,
+          "items": {
+            "$ref": "#/$defs/ExportRecord"
+          }
+        }
+      }
+    },
+    "ScriptLineInput": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "speaker",
+        "text",
+        "scene",
+        "language"
+      ],
+      "properties": {
+        "speaker": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "text": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "scene": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "language": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "source": {
+          "$ref": "#/$defs/SourceRef"
+        }
+      }
+    },
+    "ScriptInput": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "lines"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": "speech-script/0.1"
+        },
+        "lines": {
+          "type": "array",
+          "maxItems": 20000,
+          "items": {
+            "$ref": "#/$defs/ScriptLineInput"
+          }
+        }
+      }
+    },
+    "JobPlan": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "project_id",
+        "replica_id",
+        "expected_revision",
+        "request_id",
+        "line_id",
+        "line_revision_id",
+        "input_fingerprint",
+        "profile",
+        "effective_text",
+        "timeout_seconds"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": "speech-job/0.1"
+        },
+        "project_id": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "replica_id": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "expected_revision": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4294967295
+        },
+        "request_id": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "line_id": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "line_revision_id": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "input_fingerprint": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "profile": {
+          "$ref": "#/$defs/VoiceProfile"
+        },
+        "effective_text": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "timeout_seconds": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4294967295
+        }
+      }
+    },
+    "ExportItem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "take_id",
+        "line_id",
+        "line_revision_id",
+        "speaker",
+        "filename",
+        "origin",
+        "source_sha256",
+        "audio",
+        "listening_reviewed",
+        "rights_declared",
+        "processing",
+        "input_fingerprint",
+        "source_text_sha256",
+        "effective_text_sha256",
+        "voice_binding"
+      ],
+      "properties": {
+        "take_id": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "line_id": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "line_revision_id": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "speaker": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "filename": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "origin": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "source_sha256": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "audio": {
+          "$ref": "#/$defs/AudioInfo"
+        },
+        "text": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "listening_reviewed": {
+          "type": "boolean"
+        },
+        "rights_declared": {
+          "type": "boolean"
+        },
+        "processing": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "input_fingerprint": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "source_text_sha256": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "effective_text_sha256": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "voice_profile": {
+          "$ref": "#/$defs/VoiceProfile"
+        },
+        "voice_binding": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "source_reference": {
+          "$ref": "#/$defs/SourceRef"
+        }
+      }
+    },
+    "ExportManifest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "id",
+        "project_id",
+        "project_revision",
+        "created_at",
+        "mode",
+        "profile",
+        "disclosure",
+        "items"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": "speech-export/0.1"
+        },
+        "id": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "project_id": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "project_revision": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4294967295
+        },
+        "created_at": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "mode": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "profile": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "disclosure": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "items": {
+          "type": "array",
+          "maxItems": 20000,
+          "items": {
+            "$ref": "#/$defs/ExportItem"
+          }
+        }
+      }
+    },
+    "BackupFile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "bytes",
+        "sha256"
+      ],
+      "properties": {
+        "path": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "bytes": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "sha256": {
+          "type": "string",
+          "maxLength": 65536
+        }
+      }
+    },
+    "BackupManifest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "project_id",
+        "revision",
+        "created_at",
+        "files"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": "speech-backup/0.1"
+        },
+        "project_id": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4294967295
+        },
+        "created_at": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "files": {
+          "type": "array",
+          "maxItems": 20000,
+          "items": {
+            "$ref": "#/$defs/BackupFile"
+          }
+        }
+      }
+    },
+    "ErrorInfo": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "code",
+        "message"
+      ],
+      "properties": {
+        "code": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "message": {
+          "type": "string",
+          "maxLength": 65536
+        }
+      }
+    },
+    "BatchInput": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "expected_revision",
+        "line_ids"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": "speech-batch/0.1"
+        },
+        "expected_revision": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4294967295
+        },
+        "line_ids": {
+          "type": "array",
+          "maxItems": 20000,
+          "items": {
+            "type": "string",
+            "maxLength": 65536
+          }
+        }
+      }
+    },
+    "Mutation": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "op": {
+              "const": "add_lines"
+            },
+            "expected_revision": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 4294967295
+            },
+            "script": {
+              "$ref": "#/$defs/ScriptInput"
+            }
+          },
+          "required": [
+            "op",
+            "expected_revision",
+            "script"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "op": {
+              "const": "revise_line"
+            },
+            "expected_revision": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 4294967295
+            },
+            "line_id": {
+              "type": "string",
+              "maxLength": 65536
+            },
+            "text": {
+              "type": "string",
+              "maxLength": 65536
+            },
+            "prepared_text": {
+              "type": "string",
+              "maxLength": 65536
+            },
+            "language": {
+              "type": "string",
+              "maxLength": 65536
+            },
+            "profile_id": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 65536
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "op",
+            "expected_revision",
+            "line_id",
+            "text",
+            "prepared_text",
+            "language"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "op": {
+              "const": "add_profile"
+            },
+            "expected_revision": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 4294967295
+            },
+            "name": {
+              "type": "string",
+              "maxLength": 65536
+            },
+            "voice_key": {
+              "type": "string",
+              "maxLength": 65536
+            },
+            "voice_label": {
+              "type": "string",
+              "maxLength": 65536
+            },
+            "language": {
+              "type": "string",
+              "maxLength": 65536
+            },
+            "rate": {
+              "type": "integer",
+              "minimum": -2147483648,
+              "maximum": 2147483647
+            },
+            "volume": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 65535
+            }
+          },
+          "required": [
+            "op",
+            "expected_revision",
+            "name",
+            "voice_key",
+            "voice_label",
+            "language",
+            "rate",
+            "volume"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "op": {
+              "const": "select_take"
+            },
+            "expected_revision": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 4294967295
+            },
+            "take_id": {
+              "type": "string",
+              "maxLength": 65536
+            }
+          },
+          "required": [
+            "op",
+            "expected_revision",
+            "take_id"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "op": {
+              "const": "review_take"
+            },
+            "expected_revision": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 4294967295
+            },
+            "take_id": {
+              "type": "string",
+              "maxLength": 65536
+            },
+            "scope": {
+              "type": "string",
+              "maxLength": 65536
+            },
+            "decision": {
+              "type": "string",
+              "maxLength": 65536
+            },
+            "actor": {
+              "type": "string",
+              "maxLength": 65536
+            },
+            "notes": {
+              "type": "string",
+              "maxLength": 65536
+            }
+          },
+          "required": [
+            "op",
+            "expected_revision",
+            "take_id",
+            "scope",
+            "decision",
+            "actor",
+            "notes"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "op": {
+              "const": "rename_project"
+            },
+            "expected_revision": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 4294967295
+            },
+            "title": {
+              "type": "string",
+              "maxLength": 65536
+            }
+          },
+          "required": [
+            "op",
+            "expected_revision",
+            "title"
+          ]
+        }
+      ]
+    }
+  }
+}

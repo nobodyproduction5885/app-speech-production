@@ -1,0 +1,4 @@
+[[permission]]
+identifier = "studio-projects"
+description = "Fixed local Speech Production operations; every handler revalidates project scope and revisions."
+commands.allow = ["project_create", "project_open", "project_close", "project_snapshot", "project_apply", "script_import", "take_import", "voice_inventory", "speech_plan", "speech_generate", "speech_batch", "speech_cancel", "take_waveform", "project_export", "project_backup", "project_restore", "project_verify"]

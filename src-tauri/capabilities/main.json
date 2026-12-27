@@ -1,0 +1,11 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "main",
+  "description": "Local bundled studio only. No shell, network or general filesystem plugin.",
+  "windows": [
+    "main"
+  ],
+  "permissions": [
+    "studio-projects"
+  ]
+}

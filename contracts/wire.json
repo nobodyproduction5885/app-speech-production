@@ -1,0 +1,249 @@
+{
+  "version": 1,
+  "models": {
+    "ProjectMeta": {
+      "id": "String",
+      "replica_id": "String",
+      "storage_version": "u32",
+      "title": "String",
+      "language": "String",
+      "revision": "u32",
+      "created_at": "String",
+      "updated_at": "String"
+    },
+    "Speaker": {
+      "id": "String",
+      "name": "String"
+    },
+    "Voice": {
+      "key": "String",
+      "label": "String",
+      "language": "String",
+      "backend": "String"
+    },
+    "VoiceProfile": {
+      "id": "String",
+      "revision": "u32",
+      "name": "String",
+      "voice_key": "String",
+      "voice_label": "String",
+      "backend": "String",
+      "language": "String",
+      "rate": "i32",
+      "volume": "u16"
+    },
+    "SourceRef": {
+      "system": "String",
+      "document_id": "String",
+      "revision": "String",
+      "sha256": "String",
+      "line_id": "String"
+    },
+    "Line": {
+      "id": "String",
+      "scene": "String",
+      "position": "u32",
+      "speaker_id": "String",
+      "current_revision_id": "String",
+      "selected_take_id": "Option<String>"
+    },
+    "LineRevision": {
+      "id": "String",
+      "line_id": "String",
+      "text": "String",
+      "prepared_text": "String",
+      "language": "String",
+      "profile_id": "Option<String>",
+      "profile_revision": "Option<u32>",
+      "source": "Option<SourceRef>",
+      "created_at": "String"
+    },
+    "AudioInfo": {
+      "relative_path": "String",
+      "sha256": "String",
+      "bytes": "u64",
+      "frames": "u64",
+      "sample_rate": "u32",
+      "channels": "u16",
+      "bits_per_sample": "u16",
+      "sample_format": "String",
+      "duration_seconds": "f64",
+      "peak": "f64",
+      "rms": "f64",
+      "silent": "bool"
+    },
+    "Take": {
+      "id": "String",
+      "line_id": "String",
+      "line_revision_id": "String",
+      "input_fingerprint": "String",
+      "profile": "Option<VoiceProfile>",
+      "origin": "String",
+      "source_note": "String",
+      "audio": "AudioInfo",
+      "created_at": "String",
+      "job_id": "Option<String>"
+    },
+    "Review": {
+      "id": "String",
+      "take_id": "String",
+      "scope": "String",
+      "decision": "String",
+      "actor": "String",
+      "basis": "String",
+      "notes": "String",
+      "audio_sha256": "String",
+      "created_at": "String"
+    },
+    "Job": {
+      "id": "String",
+      "request_id": "String",
+      "payload_sha256": "String",
+      "line_id": "String",
+      "line_revision_id": "String",
+      "input_fingerprint": "String",
+      "profile": "VoiceProfile",
+      "effective_text": "String",
+      "status": "String",
+      "created_at": "String",
+      "updated_at": "String",
+      "timeout_seconds": "u32",
+      "take_id": "Option<String>",
+      "error_code": "Option<String>"
+    },
+    "ExportRecord": {
+      "id": "String",
+      "created_at": "String",
+      "mode": "String",
+      "profile": "String",
+      "file_count": "u32",
+      "manifest_sha256": "String"
+    },
+    "ProjectState": {
+      "project": "ProjectMeta",
+      "speakers": "Vec<Speaker>",
+      "profiles": "Vec<VoiceProfile>",
+      "lines": "Vec<Line>",
+      "line_revisions": "Vec<LineRevision>",
+      "takes": "Vec<Take>",
+      "reviews": "Vec<Review>",
+      "jobs": "Vec<Job>",
+      "exports": "Vec<ExportRecord>"
+    },
+    "ScriptLineInput": {
+      "speaker": "String",
+      "text": "String",
+      "scene": "String",
+      "language": "String",
+      "source": "Option<SourceRef>"
+    },
+    "ScriptInput": {
+      "schema_version": "String",
+      "lines": "Vec<ScriptLineInput>"
+    },
+    "JobPlan": {
+      "schema_version": "String",
+      "project_id": "String",
+      "replica_id": "String",
+      "expected_revision": "u32",
+      "request_id": "String",
+      "line_id": "String",
+      "line_revision_id": "String",
+      "input_fingerprint": "String",
+      "profile": "VoiceProfile",
+      "effective_text": "String",
+      "timeout_seconds": "u32"
+    },
+    "ExportItem": {
+      "take_id": "String",
+      "line_id": "String",
+      "line_revision_id": "String",
+      "speaker": "String",
+      "filename": "String",
+      "origin": "String",
+      "source_sha256": "String",
+      "audio": "AudioInfo",
+      "text": "Option<String>",
+      "listening_reviewed": "bool",
+      "rights_declared": "bool",
+      "processing": "String",
+      "input_fingerprint": "String",
+      "source_text_sha256": "String",
+      "effective_text_sha256": "String",
+      "voice_profile": "Option<VoiceProfile>",
+      "voice_binding": "String",
+      "source_reference": "Option<SourceRef>"
+    },
+    "ExportManifest": {
+      "schema_version": "String",
+      "id": "String",
+      "project_id": "String",
+      "project_revision": "u32",
+      "created_at": "String",
+      "mode": "String",
+      "profile": "String",
+      "disclosure": "String",
+      "items": "Vec<ExportItem>"
+    },
+    "BackupFile": {
+      "path": "String",
+      "bytes": "u64",
+      "sha256": "String"
+    },
+    "BackupManifest": {
+      "schema_version": "String",
+      "project_id": "String",
+      "revision": "u32",
+      "created_at": "String",
+      "files": "Vec<BackupFile>"
+    },
+    "ErrorInfo": {
+      "code": "String",
+      "message": "String"
+    },
+    "BatchInput": {
+      "schema_version": "String",
+      "expected_revision": "u32",
+      "line_ids": "Vec<String>"
+    }
+  },
+  "mutations": {
+    "AddLines": {
+      "expected_revision": "u32",
+      "script": "ScriptInput"
+    },
+    "ReviseLine": {
+      "expected_revision": "u32",
+      "line_id": "String",
+      "text": "String",
+      "prepared_text": "String",
+      "language": "String",
+      "profile_id": "Option<String>"
+    },
+    "AddProfile": {
+      "expected_revision": "u32",
+      "name": "String",
+      "voice_key": "String",
+      "voice_label": "String",
+      "language": "String",
+      "rate": "i32",
+      "volume": "u16"
+    },
+    "SelectTake": {
+      "expected_revision": "u32",
+      "take_id": "String"
+    },
+    "ReviewTake": {
+      "expected_revision": "u32",
+      "take_id": "String",
+      "scope": "String",
+      "decision": "String",
+      "actor": "String",
+      "notes": "String"
+    },
+    "RenameProject": {
+      "expected_revision": "u32",
+      "title": "String"
+    }
+  }
+}

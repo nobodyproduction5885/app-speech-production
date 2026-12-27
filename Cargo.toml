@@ -1,0 +1,34 @@
+[workspace]
+resolver = "2"
+members = ["crates/speech-core", "crates/speech-cli", "crates/speech-native", "crates/speech-sapi-worker"]
+default-members = ["crates/speech-core", "crates/speech-cli", "crates/speech-sapi-worker"]
+exclude = ["src-tauri"]
+
+[workspace.package]
+version = "0.1.0-alpha.1"
+edition = "2021"
+rust-version = "1.90"
+license = "LicenseRef-Nobodyworld-Private"
+publish = false
+
+[workspace.dependencies]
+serde = { version = "=1.0.228", features = ["derive"] }
+serde_json = { version = "=1.0.145", features = ["float_roundtrip"] }
+sha2 = "=0.10.9"
+hex = "=0.4.3"
+uuid = { version = "=1.18.1", features = ["v4"] }
+chrono = { version = "=0.4.42", default-features = false, features = ["clock", "std"] }
+rusqlite = { version = "=0.37.0", features = ["bundled", "backup"] }
+fs2 = "=0.4.3"
+hound = "=3.5.1"
+rubato = "=0.16.2"
+clap = { version = "=4.5.48", features = ["derive"] }
+ctrlc = "=3.5.0"
+tempfile = "=3.23.0"
+cc = "=1.2.41"
+
+[profile.release]
+lto = "thin"
+strip = true
+codegen-units = 1
+panic = "unwind"

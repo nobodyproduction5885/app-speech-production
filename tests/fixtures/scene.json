@@ -1,0 +1,23 @@
+{
+  "schema_version": "speech-script/0.1",
+  "lines": [
+    {
+      "speaker": "Elara",
+      "text": "Keep your lantern low.",
+      "scene": "Harbor at dawn",
+      "language": "en-US"
+    },
+    {
+      "speaker": "Rowan",
+      "text": "We take the eastern road.",
+      "scene": "Harbor at dawn",
+      "language": "en-US"
+    },
+    {
+      "speaker": "Narrator",
+      "text": "The island was beginning to wake.",
+      "scene": "Harbor at dawn",
+      "language": "en-US"
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "purpose": "Read-only browser UI acceptance fixture only; NOT production application dependencies.",
+  "upstream": "JupyterLab React 18.2.0 / ReactDOM 18.2.0 / Scheduler, retained in approved Nobodyworld Build 0.1.0 fixture.",
+  "kit_sha256": "5c3c05582a177cc30bf85348da85469200e46783281b3691170b1f09a7da32a0",
+  "runtime": "Unmodified compiled modules plus the kit module loader; production builds resolve pinned React 19.2.8.",
+  "files": [
+    {
+      "path": "6540.51c00e890179a4832552.js",
+      "sha256": "6af644f0b2def8b62db1935a15c97c97cc1c9d0fa1f70af1ffd83a5cca080b61",
+      "bytes": 6719
+    },
+    {
+      "path": "6540.51c00e890179a4832552.js.LICENSE.txt",
+      "sha256": "cd1b8bde90ea9eea77b30ccfa335dbe4f69ab2dd76f9ff59758c1008ce366269",
+      "bytes": 237
+    },
+    {
+      "path": "961.29c067b15a524e556eed.js",
+      "sha256": "4c0e5031d01762064070ac8f272fcb191164fea351f61bdd6477f584ea829b15",
+      "bytes": 135510
+    },
+    {
+      "path": "961.29c067b15a524e556eed.js.LICENSE.txt",
+      "sha256": "2dfa0ccb9d0eea73a682d9b55bc9b83da81d0af09dd193ee037e8dfe82ab2c39",
+      "bytes": 483
+    },
+    {
+      "path": "JUPYTERLAB-LICENSE.txt",
+      "sha256": "009450f0063a001b5d498e1b52b641045da0ff031919b0f910c1484d233441ed",
+      "bytes": 1707
+    },
+    {
+      "path": "react-dom.LICENSE.txt",
+      "sha256": "52412d7bc7ce4157ea628bbaacb8829e0a9cb3c58f57f99176126bc8cf2bfc85",
+      "bytes": 1086
+    },
+    {
+      "path": "react.LICENSE.txt",
+      "sha256": "52412d7bc7ce4157ea628bbaacb8829e0a9cb3c58f57f99176126bc8cf2bfc85",
+      "bytes": 1086
+    },
+    {
+      "path": "runtime-loader.js",
+      "sha256": "8f37c49162614d3c55c214161ad28fc87e991ed593a84c327718916556867316",
+      "bytes": 729
+    },
+    {
+      "path": "scheduler.LICENSE.txt",
+      "sha256": "52412d7bc7ce4157ea628bbaacb8829e0a9cb3c58f57f99176126bc8cf2bfc85",
+      "bytes": 1086
+    }
+  ]
+}
