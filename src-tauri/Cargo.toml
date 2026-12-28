@@ -15,4 +15,4 @@ tauri = { version = "=2.13.1", features = [] }
 speech-core = { path = "../crates/speech-core" }
 serde = { version = "=1.0.228", features = ["derive"] }
 serde_json = { version = "=1.0.157", features = ["float_roundtrip"] }
-rfd = { version = "=0.15.4", default-features = false, features = ["xdg-portal", "async-std"] }
+rfd = { version = "=0.17.2", default-features = false, features = ["xdg-portal"] }
