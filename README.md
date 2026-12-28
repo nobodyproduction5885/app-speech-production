@@ -1,14 +1,35 @@
-# app-speech-production
+# Speech Production
 
-Compare speech takes and export voice assets.
+**Application** · Source under review
 
-This source edition is under review. Keep personal inputs, recordings, credentials, local profiles and exports outside the checkout. Some assets and local tooling are omitted.
+Compare speech takes and prepare voice exports using a Windows-oriented production workflow.
 
+[Current scope](docs/STATUS.md) · [Security](SECURITY.md) · [Contributing](CONTRIBUTING.md) · [Notices](THIRD-PARTY-NOTICES.md)
 
-## Source checks
+## Try a small example
 
-- Check Rust with cargo check --locked --manifest-path Cargo.toml after preparing any desktop resources. This does not produce an installer.
+Start with [`tests/bridge.test.mjs`](tests/bridge.test.mjs).
+
+Check a preview take and its bridge response. Review [host setup](docs/NEW-WINDOWS-HOST.md) and [portable projects](docs/PORTABILITY.md) before attempting a Windows voice export.
+
+## Scope and data
+
+The bundled browser preview is read-only. The production UI and native Windows speech path have separate dependencies. Use recordings you have permission to process.
+
+Use fictional inputs in a separate workspace. Keep credentials, personal data, exports and backups outside the checkout.
+
+## Check the source
+
+Use Node 24.18 or a compatible later 24.x release and `pnpm@11.22.0`. See [package scripts](package.json) for the available checks. The command below uses Rust and Cargo. Start in a clean checkout at the repository root.
+
+```sh
+cargo check --locked --manifest-path Cargo.toml
+```
+
+The root Rust workspace excludes the desktop crate. Check its manifest separately on a Windows development host.
+
+These checks cover selected components. See [validation boundaries](docs/STATUS.md) before using the results to assess a release.
 
 ## License
 
-Source-available evaluation. See the root license file for the applicable terms. Third-party material retains its own terms.
+[Source-available evaluation](LICENSE) applies to the original project material. Third-party components retain their own terms.
