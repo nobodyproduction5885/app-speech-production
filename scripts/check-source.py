@@ -21,21 +21,32 @@ vite_types=(ROOT/'src/vite-env.d.ts').read_text(encoding='utf-8')
 check('CSS side-effect import has Vite client types',
     '/// <reference types="vite/client" />' in vite_types and
     "import './styles.css';" in (ROOT/'src/main.tsx').read_text(encoding='utf-8'))
-check('Portable handoff source, wrapper, tests and restore guide are present',
-      all((ROOT/path).is_file() for path in
-          ('scripts/portable_handoff.py', 'scripts/Export-PortableHandoff.ps1',
-           'tests/test_portable_handoff.py', 'docs/PORTABILITY.md')))
-check('New Windows host inspector, vendor verifier and regression tests present',
-      all((ROOT/path).is_file() for path in (
-          'scripts/Inspect-NewHost.ps1',
-          'scripts/verify_vendor_checkout.py',
-          'tests/test_vendor_checkout_recovery.py',
-          'docs/NEW-WINDOWS-HOST.md')))
-qualification=(ROOT/'scripts/Test-RepoQualification.ps1').read_text()
-check('Qualification uses accepted Toolkit timeout and Corepack fallback',
-      '-TimeoutSeconds 1800' not in qualification and
-      '-TimeoutSeconds 600' in qualification and 'corepack.cmd' in qualification)
-check('No hosted workflows or Dependabot config',not(ROOT/'.github/workflows').exists() and not(ROOT/'.github/dependabot.yml').exists())
+if sys.argv[1:] not in ([], ['--public']):
+    raise SystemExit('Usage: python scripts/check-source.py [--public]')
+public = sys.argv[1:] == ['--public']
+if not public:
+    check('Portable handoff source, wrapper, tests and restore guide are present',
+          all((ROOT/path).is_file() for path in
+              ('scripts/portable_handoff.py', 'scripts/Export-PortableHandoff.ps1',
+               'tests/test_portable_handoff.py', 'docs/PORTABILITY.md')))
+    check('New Windows host inspector, vendor verifier and regression tests present',
+          all((ROOT/path).is_file() for path in (
+              'scripts/Inspect-NewHost.ps1',
+              'scripts/verify_vendor_checkout.py',
+              'tests/test_vendor_checkout_recovery.py',
+              'docs/NEW-WINDOWS-HOST.md')))
+    qualification=(ROOT/'scripts/Test-RepoQualification.ps1').read_text()
+    check('Qualification uses accepted Toolkit timeout and Corepack fallback',
+          '-TimeoutSeconds 1800' not in qualification and
+          '-TimeoutSeconds 600' in qualification and 'corepack.cmd' in qualification)
+workflows = ROOT / '.github/workflows'
+approved = workflows / 'public-source.yml'
+check('Only the reviewed workflow is present', not workflows.is_symlink() and
+      list(workflows.iterdir()) == [approved] and approved.is_file() and not approved.is_symlink())
+check('Public source workflow digest matches review',
+      hashlib.sha256(approved.read_bytes().replace(b'\r\n', b'\n')).hexdigest() ==
+      '6988923f09b3ee322f0d4265a4ffa1ccf879c1cf09d002276882873c11b2b2b4')
+check('No Dependabot configuration', not any((ROOT / '.github').glob('dependabot.y*ml')))
 config=json.loads((ROOT/'src-tauri/tauri.conf.json').read_text());check('Current-user NSIS installation',config['bundle']['windows']['nsis']['installMode']=='currentUser')
 check('Native frontend hooks use pinned Corepack without a global pnpm shim',config['build']['beforeDevCommand']=='corepack pnpm dev' and config['build']['beforeBuildCommand']=='corepack pnpm build:web')
 check('Restrictive default CSP',"default-src 'self'" in config['app']['security']['csp'] and "object-src 'none'" in config['app']['security']['csp'])
@@ -63,4 +74,4 @@ check('Pinned preview vendor files bypass Git text conversion',
       'vendor/** -text' in attrs and 'preview/vendor/** -text' in attrs)
 for item in json.loads((ROOT/'vendor/PROVENANCE.json').read_text())['files']:
     check('Preview vendor '+item['path'],hashlib.sha256((ROOT/'vendor'/item['path']).read_bytes()).hexdigest()==item['sha256'])
-print(json.dumps({'status':'PASS','checks':len(checks),'scope':'Source structural checks only; not Rust compilation, behavior, native security, or speech acceptance.','items':checks},indent=2))
+print(json.dumps({'status':'PASS','checks':len(checks),'workstation_inputs':'external, not checked' if public else 'present','scope':'Source structural checks only; not Rust compilation, behavior, native security, or speech acceptance.','items':checks},indent=2))

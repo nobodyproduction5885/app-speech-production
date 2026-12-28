@@ -20,6 +20,8 @@ Use fictional inputs in a separate workspace. Keep credentials, personal data, e
 
 ## Check the source
 
+GitHub Actions checks the documentation, source contracts, mock bridge, view model and default Rust workspace members. Native voice, hardware and desktop acceptance require a Windows host.
+
 Use Node 24.18 or a compatible later 24.x release and `pnpm@11.22.0`. See [package scripts](package.json) for the available checks. The command below uses Rust and Cargo. Start in a clean checkout at the repository root.
 
 ```sh
