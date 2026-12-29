@@ -1,5 +1,8 @@
 Source-available evaluation terms
 
+Copyright (c) 2026 Travis William Jones. All rights reserved.
+Published by Nobody Production.
+
 All rights reserved by the original rights holders.
 
 For original material controlled by the publisher, you may download, inspect,
